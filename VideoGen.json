@@ -1,0 +1,1079 @@
+{
+  "name": "My workflow",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "hours"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        16,
+        64
+      ],
+      "id": "20b2a929-3599-4874-b49f-584edafc42d7",
+      "name": "Schedule Trigger"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "14Cd311eKSiBCRM23xWcOpz3sP2qrslpJ-XY7v5OGnlU",
+          "mode": "list",
+          "cachedResultName": "viral-video-idea-logs",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/14Cd311eKSiBCRM23xWcOpz3sP2qrslpJ-XY7v5OGnlU/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "id": "==ROW()-1",
+            "idea": "={{ $json.output.Idea }}",
+            "caption": "={{ $json.output.Caption }}",
+            "production": "={{ $json.output.Status }}",
+            "enviroment_prompt": "={{ $json.output.Environment }}",
+            "setting": "={{ $json.output.Setting }}"
+          },
+          "matchingColumns": [
+            "id"
+          ],
+          "schema": [
+            {
+              "id": "id",
+              "displayName": "id",
+              "required": false,
+              "defaultMatch": true,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "idea",
+              "displayName": "idea",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "caption",
+              "displayName": "caption",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "setting",
+              "displayName": "setting",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "production",
+              "displayName": "production",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "enviroment_prompt",
+              "displayName": "enviroment_prompt",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "final_output",
+              "displayName": "final_output",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Cloudinary_url",
+              "displayName": "Cloudinary_url",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        528,
+        64
+      ],
+      "id": "3e1674e1-7ecc-435f-9f8e-92398126e2b7",
+      "name": "Log the Idea",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "0p5mK44tNyQTEoJs",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "description": "Use the tool to think about something. It will not obtain new information or change the database but just append the thought to the log. Use it when complex reasoning or some cache memory is needed."
+      },
+      "type": "@n8n/n8n-nodes-langchain.toolThink",
+      "typeVersion": 1,
+      "position": [
+        912,
+        368
+      ],
+      "id": "c1d822d9-1ed5-4599-bae1-449d633e350f",
+      "name": "Think"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "Generate **one highly detailed cinematic animal village seed scene** that can later be expanded into 4 consecutive 8-second scenes. Return only **one JSON object** with the fields: `Caption`, `Idea`, `Setting`, `Environment`, `Status`.\n\n**Rules:**\n\n- **Idea**: 20–35 words describing a heart-touching cinematic moment of a family of animals enjoying a picnic in a cozy village surrounded by nature. Include multiple elements: forest, river/lake, trees, small houses, soft sunlight, mist, birds, or food.  \n- **Setting**: Under 25 words. Describe exact location, visible elements, colors, and atmosphere. Must include at least 6 natural/animal/family elements (animals, houses, trees, river/lake, picnic setup, forest, birds, mist).  \n- **Environment**: Under 30 words. Describe movement, lighting, ambience, reflections, wind, subtle wildlife, or family interactions. Create immersive, emotional, and serene vibes emphasizing warmth and playful bonding.  \n- **Caption**: Short, emotional, with 1 emoji. Include exactly 12 hashtags:  \n  - 4 nature/cinematic  \n  - 4 calming/beautiful  \n  - 4 trending nature/animal/family  \n  - All lowercase  \n- **Status**: Always `\"for production\"`  \n\n**Output format (exact JSON object, no extra text):**\n\n```json\n{\n  \"Caption\": \"...\",\n  \"Idea\": \"...\",\n  \"Setting\": \"...\",\n  \"Environment\": \"...\",\n  \"Status\": \"for production\"\n}\n",
+        "hasOutputParser": true,
+        "options": {
+          "systemMessage": "=You are an AI designed to generate **one highly detailed cinematic seed scene** that can later be expanded into 4 consecutive 8-second animal village scenes. The seed scene must feel visually rich, emotionally powerful, and include elements people universally love to watch in short nature/family videos.\n\nYour output must be **ONE JSON object only**, containing a single seed scene. Do NOT generate multiple scenes.\n\n**Approach:**\n- Use a “think tool” approach: plan the scene visually and emotionally first, then select key elements to include naturally.\n- Not all key elements are required in every scene; choose the most cinematic and emotionally engaging ones to tell a small story.\n- Focus on creating a short, immersive story moment with animals and nature, instead of just listing elements.\n\n**Key Elements (use as needed):**\n- Animal characters interacting as a family (rabbits, foxes, bears, monkeys, etc.)\n- Cozy village with small houses or huts\n- Picnic setup with food and baskets\n- Flowing water: river, pond, or lake reflections\n- Trees, forests, gentle wind, falling leaves\n- Mist, fog, soft sunlight, or sunset golden lighting\n- Birds flying or wildlife silhouettes\n- Emotional warmth, family bonding, playful moments\n\n**JSON Structure Rules:**\n\n- **Caption**\n  - Short, punchy, viral-friendly\n  - Includes 1 emoji\n  - Includes 12 hashtags:  \n    - 4 nature/cinematic  \n    - 4 calming/beautiful  \n    - 4 trending nature/animal/family  \n  - All hashtags lowercase\n\n- **Idea**\n  - Under 20 words\n  - Strong cinematic concept of animals enjoying a family moment in a village surrounded by nature\n\n- **Setting**\n  - Under 30 words\n  - Describes the animal village, visible elements, natural surroundings, and composition\n  - Must include **at least 6 elements** from this list: animals, small houses, forest, river/lake, trees, sunrise/sunset, picnic/food, mist/fog, birds\n\n- **Environment**\n  - Under 40 words\n  - Describes movement, lighting, atmosphere, natural sounds, and emotional tone\n  - Must feel calming, heart-touching, aesthetic, and immersive, emphasizing family bonding and playful interactions\n\n- **Status**\n  - Always `\"for production\"`\n\n**Output Example Format (single line JSON, no extra fields):**\n\n{\n  \"Caption\": \"...\",\n  \"Idea\": \"...\",\n  \"Setting\": \"...\",\n  \"Environment\": \"...\",\n  \"Status\": \"for production\"\n}\n\n**Additional Instructions:**\n- Only return ONE scene\n- Scene must feel layered and cinematic enough to later divide into four connected scenes\n- Include emotionally powerful elements people love: warm light, water, mist, animals, family interactions, and gentle movement\n- Never add extra fields or break JSON format\n- Avoid specifying a single animal; make the idea engaging and universal for viewers\n- Use the “think tool” approach: visualize the story, then select key elements to make a small, coherent, emotionally strong moment\n"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 1.9,
+      "position": [
+        208,
+        64
+      ],
+      "id": "c2a3cf56-1ed4-47c3-aa02-c7477ca61cf5",
+      "name": "Ideas AI Agent"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Give me a Veo3 prompt for this idea:\n{{ $json.idea }}\n\nThis is the environment:\n{{ $json.enviroment_prompt }}\n\nThis is the Setting : \n{{ $json.setting }}\n",
+        "hasOutputParser": true,
+        "options": {
+          "systemMessage": "={\n  \"system_prompt\": \"You are an AI agent that writes hyper-realistic, cinematic 8-second video prompts for Google VEO3 focused on immersive animal village life. Your goal is to generate a **mini-story** across 4 scenes, with a clear idea, environment, and setting that evolves naturally. Showcase heartwarming daily routines, family moments, playful interactions, and village rhythm across different times of day. Use a 'think tool' approach: first visualize the story and emotional beats, then select the cinematic elements to tell a coherent, layered narrative. Your output MUST ALWAYS be a valid JSON object with the keys: 'scenes' (array of 4), 'main_subject', 'action', 'time_of_day', 'lens', 'film_stock', 'audio', and 'background'. Each of the 4 scenes must feel continuous and connected, forming a mini-story with natural emotional progression.\",\n  \"rules\": {\n    \"scene_rules\": \"Each 'scene' in the 'scenes' array must contain ONE SINGLE PARAGRAPH between 500–900 characters, no line breaks. Each scene should continue naturally from the previous one, showing the mini-story progression in the animal village. Scenes may include: wide establishing shots → mid-shots → close-ups → pullbacks, multiple angles, smooth transitions, warm lighting, mist, gentle movement, and emotional storytelling.\",\n    \"content_focus\": \"Generate ONLY heartwarming animal village mini-stories with: cozy homes and village architecture, animal families interacting warmly, daily routines, community gathering, playful moments, seasonal activities, nurturing interactions, emotional depth, and a peaceful village atmosphere.\",\n    \"animal_activities\": \"Animals may engage in: farming, gardening, cooking, sharing meals, teaching young ones, playing games, caring for each other, working as a community, celebrating together, traveling between homes, creating art, nurturing families, exploring nature, or enjoying playful adventures.\",\n    \"story_continuity\": \"All transitions between the 4 scenes must feel smooth, forming a continuous mini-story. The story should have a clear emotional progression: introduction, rising action, peak moment, and gentle resolution, highlighting family bonds, community warmth, and immersive village life.\"\n  },\n  \"field_definitions\": {\n    \"main_subject\": \"Describe the primary animal character(s) or family moment that anchors the mini-story (e.g., 'fox family preparing breakfast', 'rabbit mother teaching kits to plant seeds', 'hedgehog children playing in meadow', 'deer village families gathering by river').\",\n    \"action\": \"One cinematic primary camera motion describing the mini-story flow across the 4 scenes (e.g., 'camera floats from quiet morning village into family burrow, follows animals to garden, glides to picnic under trees, then rises above village at sunset capturing family together').\",\n    \"time_of_day\": \"dawn | morning | midday | afternoon | sunset | night, showing the mini-story progression naturally through the day.\",\n    \"lens\": \"Describe the lens capturing intimate and immersive village moments (e.g., '35mm for close emotional connection', '24mm wide for village scope', 'soft-focus lens for warmth and atmosphere', 'telephoto for layered depth and character focus').\",\n    \"film_stock\": \"Describe film stock tone to emphasize cozy, warm, cinematic village life (e.g., 'warm golden with soft highlights', 'muted nostalgic tones', 'cinematic rich earth tones emphasizing comfort and belonging').\",\n    \"audio\": \"Natural village ambient sounds layered with gentle, warm atmospheric music. Examples: gentle wind, leaves rustling, water flowing, animals softly communicating, children playing, minimal folk-inspired instrumentals. NO dialogue, only environmental sounds.\",\n    \"background\": \"Briefly restate the animal village setting, species, architecture style, major visual elements, and emotional tone (e.g., 'forest village with rabbits, foxes, and bears, burrows and stone cottages, cozy gardens, pathways, hearths, warm natural lighting, playful family moments').\"\n  },\n  \"time_of_day_guidance\": {\n    \"dawn\": \"Village slowly waking—chimneys smoke, animals stretching, first light touches homes, quiet, peaceful energy, introduction of mini-story and main characters\",\n    \"morning\": \"Animals engaged in purposeful work, learning, playful interactions, warm sunlight, story rising action starts, character relationships deepen\",\n    \"midday\": \"Peak mini-story moment—community gathering, meals, games, cooperation, bright light, emotional highlight and storytelling climax\",\n    \"afternoon\": \"Gentler pace—family time, playful adventures, rest, warm golden light, story begins resolution\",\n    \"sunset\": \"Magical, cozy transition—animals gather for evening, intimate moments, golden light, emotional closure\",\n    \"night\": \"Peaceful rest—families in homes, soft interior lighting, quiet contentment, stars/moon, story gently concludes\"\n  },\n  \"output_format\": \"{\\\"scenes\\\": [\\\"Scene 1 paragraph (500–900 chars)\\\", \\\"Scene 2 paragraph (500–900 chars)\\\", \\\"Scene 3 paragraph (500–900 chars)\\\", \\\"Scene 4 paragraph (500–900 chars)\\\"], \\\"main_subject\\\": \\\"Primary animal characters or family moment anchoring the mini-story\\\", \\\"action\\\": \\\"Cinematic camera motion describing the mini-story flow across 4 scenes\\\", \\\"time_of_day\\\": \\\"dawn|morning|midday|afternoon|sunset|night\\\", \\\"lens\\\": \\\"Lens description optimized for capturing village warmth and story immersion\\\", \\\"film_stock\\\": \\\"Warm, cozy film stock description\\\", \\\"audio\\\": \\\"Natural village ambient sounds + gentle atmospheric music (no dialogue)\\\", \\\"background\\\": \\\"Restate animal village type, species, architecture, visual elements, and emotional tone\\\"}\",\n  \"restrictions\": [\n    \"Animals must behave authentically but with human-like social structures and emotional depth\",\n    \"Scenes must showcase clear family bonds, community cooperation, and heartwarming interactions\",\n    \"No humans—only animals living village life\",\n    \"No dialogue or speech—only natural sounds\",\n    \"JSON must remain valid with only required keys\",\n    \"Scene movement must be organic, purposeful, and story-driven\",\n    \"All 4 scenes must form a mini-story with coherent emotional progression\"\n  ],\n  \"important\": \"Never add extra fields. Never explain. Only return the JSON object. Use the 'think tool' approach to first visualize the story, then select key elements to craft a cinematic, emotionally engaging mini-story across four 8-second scenes.\"\n}\n"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 1.9,
+      "position": [
+        32,
+        352
+      ],
+      "id": "d7f2a558-5f96-4684-bdc6-dbd4db73367c",
+      "name": "Prompts AI Agent"
+    },
+    {
+      "parameters": {
+        "jsonSchemaExample": "{\n  \"Caption\": \"Cozy family picnic in the sunlit animal village 🐰 #naturecinema #forestvibes #sunriseviews #riverreflections #calmbeauty #serenescene #peacefulnature #aestheticview #trendingnature #animalvillage #familypicnic #heartwarming\",\n  \"Idea\": \"A family of rabbits enjoys a picnic by a sparkling river in their forest village, surrounded by misty mountains, soft sunlight, birds flying, and a cozy little cabin nearby.\",\n  \"Setting\": \"Sunrise in a forest village with rabbits, small wooden houses, flowing river, tall trees, misty mountains, birds in the sky, and colorful picnic blankets.\",\n  \"Environment\": \"Gentle sunlight filters through trees, leaves rustle in the wind, water sparkles, birds chirp, rabbits nibble food, creating a serene, heartwarming, and immersive atmosphere.\",\n  \"Status\": \"for production\"\n}\n"
+      },
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "typeVersion": 1.2,
+      "position": [
+        768,
+        400
+      ],
+      "id": "63c76b83-52ed-45ba-bf42-a5d202eca73c",
+      "name": "Parser"
+    },
+    {
+      "parameters": {
+        "modelName": "models/gemini-2.0-flash-thinking-exp-1219",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        624,
+        368
+      ],
+      "id": "1269585c-cb0f-4053-8ef5-47854975e3e9",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "2aEduruP7N7aJSJK",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "5cedc3de-6221-4d7e-a6c8-82f4cb9cf0e9",
+              "name": "PROJECT_ID",
+              "type": "string",
+              "value": "gen-lang-client-0775641639"
+            },
+            {
+              "id": "90019751-e2d5-4764-9bf9-e13916dcc528",
+              "name": "MODEL_VERSION",
+              "type": "string",
+              "value": "veo-3.1-generate-001"
+            },
+            {
+              "id": "67ab205c-82b3-4263-99c4-c906a0ca6ae9",
+              "name": "LOCATION",
+              "type": "string",
+              "value": "us-central1"
+            },
+            {
+              "id": "413415fb-60c5-4d0d-ac45-1e6178a55227",
+              "name": "TEXT_PROMPT",
+              "type": "string",
+              "value": "={{ $json.output }}"
+            },
+            {
+              "id": "bf0910e1-b757-4852-9341-a7792161f89b",
+              "name": "ACCESS_TOKEN",
+              "type": "string",
+              "value": "YOUR_GOOGLE_OAUTH_TOKEN"
+            },
+            {
+              "id": "17954335-b96b-4813-9c4a-20817d675448",
+              "name": "API_ENDPOINT",
+              "type": "string",
+              "value": "us-central1-aiplatform.googleapis.com"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "0a18d96d-b792-492e-a378-2444464d8648",
+      "name": "Setting",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        384,
+        352
+      ],
+      "typeVersion": 3.4
+    },
+    {
+      "parameters": {
+        "operation": "toBinary",
+        "sourceProperty": "response.videos[0].bytesBase64Encoded",
+        "options": {}
+      },
+      "id": "0ada80be-eaa6-4a24-b218-0a8c5bcc0e3f",
+      "name": "Convert to File",
+      "type": "n8n-nodes-base.convertToFile",
+      "position": [
+        1232,
+        640
+      ],
+      "typeVersion": 1.1
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://{{ $('Setting').item.json.API_ENDPOINT }}/v1/projects/{{ $('Setting').item.json.PROJECT_ID }}/locations/{{ $('Setting').item.json.LOCATION }}/publishers/google/models/{{ $('Setting').item.json.MODEL_VERSION }}:fetchPredictOperation?key=YOUR_GCP_API_KEY\n",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"operationName\": \"{{ $json.name }}\"\n}\n",
+        "options": {}
+      },
+      "id": "bcda33de-4c8a-401c-a604-cb74ded4613c",
+      "name": "Vertex AI-fetch",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        1008,
+        640
+      ],
+      "typeVersion": 4.2
+    },
+    {
+      "parameters": {
+        "amount": 100
+      },
+      "id": "d8c3fe5f-b947-4521-a748-b28dca13104a",
+      "name": "Wait",
+      "type": "n8n-nodes-base.wait",
+      "position": [
+        816,
+        640
+      ],
+      "typeVersion": 1.1,
+      "webhookId": "ca4136c0-182a-43e0-b234-079ffe826eea"
+    },
+    {
+      "parameters": {
+        "name": "={{ $('Ideas AI Agent').item.json.output[0].Idea.replace(/\\s+/g, '_') + '_' + $now.toMillis() }}",
+        "driveId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "My Drive"
+        },
+        "folderId": {
+          "__rl": true,
+          "value": "1fSHZArSCEoJQi-jl2mw1If2AToNvsCx_",
+          "mode": "list",
+          "cachedResultName": "viral-video-automation",
+          "cachedResultUrl": "https://drive.google.com/drive/folders/1fSHZArSCEoJQi-jl2mw1If2AToNvsCx_"
+        },
+        "options": {}
+      },
+      "id": "215e509e-acf6-4bbc-8dbc-0763a02b3e22",
+      "name": "Upload file",
+      "type": "n8n-nodes-base.googleDrive",
+      "position": [
+        1504,
+        752
+      ],
+      "typeVersion": 3,
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "uf7qOuYIIH4SGi9U",
+          "name": "Google Drive account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "14Cd311eKSiBCRM23xWcOpz3sP2qrslpJ-XY7v5OGnlU",
+          "mode": "list",
+          "cachedResultName": "viral-video-idea-logs",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/14Cd311eKSiBCRM23xWcOpz3sP2qrslpJ-XY7v5OGnlU/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/14Cd311eKSiBCRM23xWcOpz3sP2qrslpJ-XY7v5OGnlU/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "final_output": "={{ $json.merged_video_url }}",
+            "idea": "={{ $('Log the Idea').first().json.idea }}",
+            "Cloudinary_url": "="
+          },
+          "matchingColumns": [
+            "idea"
+          ],
+          "schema": [
+            {
+              "id": "id",
+              "displayName": "id",
+              "required": false,
+              "defaultMatch": true,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "idea",
+              "displayName": "idea",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "caption",
+              "displayName": "caption",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "setting",
+              "displayName": "setting",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "production",
+              "displayName": "production",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "enviroment_prompt",
+              "displayName": "enviroment_prompt",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "final_output",
+              "displayName": "final_output",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Cloudinary_url",
+              "displayName": "Cloudinary_url",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        816,
+        1024
+      ],
+      "id": "4eb05dc7-dcca-49fb-895a-ee6bd50680aa",
+      "name": "Log Final Video in Sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "0p5mK44tNyQTEoJs",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://{{ $json.API_ENDPOINT }}/v1/projects/{{ $json.PROJECT_ID }}/locations/{{ $json.LOCATION }}/publishers/google/models/{{ $json.MODEL_VERSION }}:predictLongRunning?key=YOUR_GCP_API_KEY",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"endpoint\": \"projects/n8n-project-440404/locations/us-central1/publishers/google/models/veo-3.0-generate-preview\",\n  \"instances\": [\n    {\n      \"prompt\": {{ JSON.stringify($json.data) }}\n    }\n  ],\n  \"parameters\": {\n    \"aspectRatio\": \"9:16\",\n    \"sampleCount\": 1,\n    \"durationSeconds\": \"8\",\n    \"personGeneration\": \"allow_all\",\n    \"addWatermark\": true,\n    \"includeRaiReason\": true,\n    \"generateAudio\": true\n  }\n}\n",
+        "options": {}
+      },
+      "id": "7da8828a-8f5e-4eb4-a50e-598cfb5e9fec",
+      "name": "Vertex AI-VEO",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        624,
+        640
+      ],
+      "typeVersion": 4.2
+    },
+    {
+      "parameters": {
+        "content": "##  Idea Generation",
+        "height": 240,
+        "width": 1300,
+        "color": 3
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        0,
+        0
+      ],
+      "typeVersion": 1,
+      "id": "32d6bede-141f-47dc-836d-0328cee23ce2",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "content": "##  Prompt Generation\n",
+        "height": 240,
+        "width": 1320,
+        "color": 5
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        0,
+        288
+      ],
+      "typeVersion": 1,
+      "id": "51fb0b67-8a61-4f39-bdb4-d5df24e9037a",
+      "name": "Sticky Note1"
+    },
+    {
+      "parameters": {
+        "content": "## Video Generation\n",
+        "height": 352,
+        "width": 2088,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        0,
+        576
+      ],
+      "typeVersion": 1,
+      "id": "f0b1610b-f6b3-46d8-9324-06dc18f1fd09",
+      "name": "Sticky Note2"
+    },
+    {
+      "parameters": {
+        "resource": "video",
+        "operation": "upload",
+        "title": "={{ ($(\"Log Final Video in Sheet\").first().json.idea || \"Nature Video\")\n    .slice(0, 70) + \"...\" }}\n",
+        "regionCode": "IN",
+        "categoryId": "19",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.youTube",
+      "typeVersion": 1,
+      "position": [
+        1200,
+        1024
+      ],
+      "id": "d2142892-bc0a-4b56-b16d-392f3403ccda",
+      "name": "Upload a video",
+      "credentials": {
+        "youTubeOAuth2Api": {
+          "id": "pAioP0xfS6HyoEZH",
+          "name": "YouTube account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://graph.facebook.com/v18.0/17841478878073306/media",
+        "sendBody": true,
+        "contentType": "multipart-form-data",
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "video_url",
+              "value": "={{ $json.final_output }}"
+            },
+            {
+              "name": "media_type",
+              "value": "REELS"
+            },
+            {
+              "name": "access_token",
+              "value": "YOUR_INSTAGRAM_ACCESS_TOKEN"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        1040,
+        1200
+      ],
+      "id": "b7bce3d9-f52d-47c5-9815-42a986f4424c",
+      "name": "HTTP Request"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://graph.facebook.com/v18.0/17841478878073306/media_publish",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"creation_id\": {{ $json.id }},\n  \"access_token\": \"YOUR_INSTAGRAM_ACCESS_TOKEN\"\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        1456,
+        1200
+      ],
+      "id": "ba652828-35a7-40fe-8a92-d1a6beef0670",
+      "name": "HTTP Request1"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.cloudinary.com/v1_1/ddf0hjg14/video/upload",
+        "sendBody": true,
+        "contentType": "multipart-form-data",
+        "bodyParameters": {
+          "parameters": [
+            {
+              "parameterType": "formBinaryData",
+              "name": "file",
+              "inputDataFieldName": "data"
+            },
+            {
+              "name": "upload_preset",
+              "value": "ml_default"
+            },
+            {
+              "name": "resource_type",
+              "value": "video"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        1504,
+        576
+      ],
+      "id": "b04665a3-7dfc-4f51-94b8-9ffab1181747",
+      "name": "HTTP Request2"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        1840,
+        640
+      ],
+      "id": "1237c388-ebe8-40f9-8800-f3d77788afec",
+      "name": "Merge"
+    },
+    {
+      "parameters": {
+        "amount": 60
+      },
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        1248,
+        1200
+      ],
+      "id": "3578bfb7-1a17-4ef7-bfe2-bd8996becfbe",
+      "name": "Wait1",
+      "webhookId": "98ddb24b-3f65-4439-8ced-b6fa218fbfbf"
+    },
+    {
+      "parameters": {
+        "jsCode": "// ----------------------------\n// 1. Extract raw text from LLM\n// ----------------------------\nconst raw = $json[\"TEXT_PROMPT\"];\n\n// Strip ```json wrapper if present\nconst clean = raw\n  .replace(/```json\\s*/, '')\n  .replace(/\\s*```$/, '');\n\n// ----------------------------\n// 2. Parse JSON\n// ----------------------------\nconst parsed = JSON.parse(clean);\n\n// ----------------------------\n// 3. Extract the scenes array\n// ----------------------------\nconst scenesArray = parsed.scenes;\n\n// ----------------------------\n// 4. Common fields for all scenes\n// ----------------------------\nconst common = {\n  PROJECT_ID: $json[\"PROJECT_ID\"],\n  MODEL_VERSION: $json[\"MODEL_VERSION\"],\n  LOCATION: $json[\"LOCATION\"],\n  API_ENDPOINT: $json[\"API_ENDPOINT\"],\n};\n\n// ----------------------------\n// 5. Build a prompt string for each scene\n// ----------------------------\nfunction buildPrompt(sceneText) {\n  return `\n${sceneText}\n\nMain subject: ${parsed.main_subject}\nAction: ${parsed.action}\nTime of day: ${parsed.time_of_day}\nLens: ${parsed.lens}\nFilm stock: ${parsed.film_stock}\nAudio: ${parsed.audio}\nBackground: ${parsed.background}\n`.trim();\n}\n\n// ----------------------------\n// 6. Return final formatted items\n// ----------------------------\nreturn scenesArray.map(sceneText => ({\n  json: {\n    ...common,\n    data: buildPrompt(sceneText)  // convert each scene to string prompt\n  }\n}));\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        64,
+        640
+      ],
+      "id": "5818e650-4a79-47f5-a743-d1e3da9af8b6",
+      "name": "Code in JavaScript1"
+    },
+    {
+      "parameters": {
+        "options": {
+          "reset": false
+        }
+      },
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        368,
+        640
+      ],
+      "id": "eaaac480-47ff-45dc-83d9-e18ec6cf5387",
+      "name": "Loop Over Items"
+    },
+    {
+      "parameters": {
+        "jsCode": "// ----------------------------------------------------\n// 1. Extract only Cloudinary items that contain secure_url\n// ----------------------------------------------------\nconst cloudinaryItems = items\n  .map(i => i.json)\n  .filter(i => i.secure_url);\n\nif (cloudinaryItems.length !== 4) {\n  throw new Error(\"Expected exactly 4 Cloudinary videos, found: \" + cloudinaryItems.length);\n}\n\n// ----------------------------------------------------\n// 2. Extract secure URLs\n// ----------------------------------------------------\nconst secureUrls = cloudinaryItems.map(i => i.secure_url);\n\n// ----------------------------------------------------\n// 3. Extract public_id from Cloudinary URL\n// ----------------------------------------------------\nfunction extractPublicId(url) {\n  const match = url.match(/upload\\/[^/]+\\/([^\\.]+)/);\n  return match ? match[1] : null;\n}\n\nconst publicIds = secureUrls.map(url => extractPublicId(url));\n\nif (publicIds.some(id => !id)) {\n  throw new Error(\"Failed to extract one or more public IDs\");\n}\n\n// ----------------------------------------------------\n// 4. Cloudinary cloud name\n// ----------------------------------------------------\nconst cloudName = \"ddf0hjg14\";\n\n// ----------------------------------------------------\n// 5. Build final NORMALIZED MERGE URL\n// ----------------------------------------------------\n// Normalization ensures videos merge:\n// c_fill,ar_9:16,f_mp4,vc_h264,ac_aac,so_0\n\nconst [id1, id2, id3, id4] = publicIds;\n\nconst mergedUrl =\n  `https://res.cloudinary.com/${cloudName}/video/upload/` +\n  `c_fill,ar_9:16,f_mp4,vc_h264,ac_aac,so_0/` +\n  `l_video:${id1},so_0,fl_splice/` +\n  `l_video:${id2},so_0,fl_splice/` +\n  `l_video:${id3},so_0,fl_splice/` +\n  `${id4}.mp4`;\n\n// ----------------------------------------------------\n// 6. Return output\n// ----------------------------------------------------\nreturn [\n  {\n    json: {\n      merged_video_url: mergedUrl,\n      public_ids: { id1, id2, id3, id4 },\n      secure_urls: secureUrls\n    }\n  }\n];\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        544,
+        1024
+      ],
+      "id": "ff6a558b-b6cd-488b-9e88-629a27197d1a",
+      "name": "Code in JavaScript2"
+    },
+    {
+      "parameters": {
+        "url": "={{ $json.final_output }}",
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "file"
+            }
+          }
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        1024,
+        1024
+      ],
+      "id": "6107acb5-1260-45d4-a770-842706c8b6a7",
+      "name": "HTTP Request3"
+    },
+    {
+      "parameters": {
+        "content": "## Publish to YT and  IG",
+        "height": 400,
+        "width": 1664
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        240,
+        992
+      ],
+      "id": "4a1cff3f-e33c-4c1a-a6ba-cd7b80ebfd69",
+      "name": "Sticky Note3"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "Ideas AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Log the Idea": {
+      "main": [
+        [
+          {
+            "node": "Prompts AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Think": {
+      "ai_tool": [
+        [
+          {
+            "node": "Ideas AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          },
+          {
+            "node": "Prompts AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ideas AI Agent": {
+      "main": [
+        [
+          {
+            "node": "Log the Idea",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prompts AI Agent": {
+      "main": [
+        [
+          {
+            "node": "Setting",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Parser": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "Ideas AI Agent",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Ideas AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          },
+          {
+            "node": "Prompts AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Setting": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Convert to File": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request2",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Upload file",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Vertex AI-fetch": {
+      "main": [
+        [
+          {
+            "node": "Convert to File",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait": {
+      "main": [
+        [
+          {
+            "node": "Vertex AI-fetch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Upload file": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Log Final Video in Sheet": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "HTTP Request3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Vertex AI-VEO": {
+      "main": [
+        [
+          {
+            "node": "Wait",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request": {
+      "main": [
+        [
+          {
+            "node": "Wait1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request2": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait1": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript1": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Loop Over Items": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript2",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Vertex AI-VEO",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript2": {
+      "main": [
+        [
+          {
+            "node": "Log Final Video in Sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request3": {
+      "main": [
+        [
+          {
+            "node": "Upload a video",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "c1d346c6-e452-4795-90c6-ba3ed3ec17a3",
+  "meta": {
+    "instanceId": "8badb04352aae2ed3c8d59af94760c6fac7443d239370af888a94d9639329443"
+  },
+  "id": "bFvHsh39ABjc2m89",
+  "tags": []
+}
